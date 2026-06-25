@@ -1,0 +1,14 @@
+# Godot-specific ignores
+.godot/
+*.translation
+*.gdignore
+*.uid
+
+# Imported working files
+export_presets.cfg
+*.import
+
+# OS-specific
+.DS_Store
+Thumbs.db
+Desktop.ini

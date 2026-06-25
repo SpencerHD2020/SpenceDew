@@ -1,20 +1,29 @@
 [gd_scene format=3 uid="uid://dchjmbt0pk7sk"]
 
-[ext_resource type="Texture2D" uid="uid://cal3lgs1dv3ca" path="res://icon.svg" id="1_ahdn1"]
 [ext_resource type="Script" uid="uid://dy8jtef734pcv" path="res://core/entities/player/player.gd" id="1_lkete"]
+[ext_resource type="Texture2D" uid="uid://c1xpt0c6pnwof" path="res://assets/sprites/Facing Forward.png" id="2_kck6v"]
 [ext_resource type="Script" uid="uid://b5367hvpw0tem" path="res://core/entities/player/state_machine.gd" id="3_mi63l"]
 [ext_resource type="Script" uid="uid://bd11h11nr414p" path="res://core/entities/player/state_idle.gd" id="4_3cpg6"]
 [ext_resource type="Script" uid="uid://ct71mmo3hjrcl" path="res://core/entities/player/state_run.gd" id="5_w4q67"]
 [ext_resource type="Script" uid="uid://lo615rstll5f" path="res://core/entities/player/state_dodge.gd" id="6_rongj"]
+[ext_resource type="Script" uid="uid://cuoe5y275cysr" path="res://core/entities/player/state_attack.gd" id="7_attack"]
+[ext_resource type="Script" uid="uid://cnsw24li0kr33" path="res://core/systems/combat/hitbox.gd" id="8_hitbox"]
+[ext_resource type="Script" uid="uid://ye4lvj1jkar2" path="res://core/systems/combat/hurtbox.gd" id="9_hurtbox"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vk08g"]
 size = Vector2(120, 115)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(100, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(80, 50)
 
 [node name="Player" type="CharacterBody2D" unique_id=163944723]
 script = ExtResource("1_lkete")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=134092979]
-texture = ExtResource("1_ahdn1")
+texture = ExtResource("2_kck6v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D" unique_id=1737371718]
 position = Vector2(-1, -2.5)
@@ -32,3 +41,19 @@ script = ExtResource("5_w4q67")
 
 [node name="Dodge" type="Node" parent="StateMachine" unique_id=774392713]
 script = ExtResource("6_rongj")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=603059751]
+script = ExtResource("7_attack")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=355899801]
+script = ExtResource("9_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2045033051]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="MeleeHitbox" type="Area2D" parent="." unique_id=1379829858]
+monitoring = false
+script = ExtResource("8_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHitbox" unique_id=1231580483]
+shape = SubResource("RectangleShape2D_hitbox")

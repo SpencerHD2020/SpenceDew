@@ -9,6 +9,10 @@ var dodge_direction: Vector2
 func enter() -> void:
 	dodge_timer = dodge_duration
 	
+	# Enable invulnerability during dodge (I-frames)
+	if player.hurtbox:
+		player.hurtbox.set_invulnerable(true)
+	
 	# Determine dodge direction (based on current input, or last faced direction if we had one)
 	dodge_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if dodge_direction == Vector2.ZERO:
@@ -26,3 +30,8 @@ func physics_update(delta: float) -> void:
 	
 	if dodge_timer <= 0.0:
 		state_machine.change_state("idle")
+
+func exit() -> void:
+	# Disable invulnerability when dodge ends
+	if player.hurtbox:
+		player.hurtbox.set_invulnerable(false)
